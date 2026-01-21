@@ -1,0 +1,84 @@
+Index: src/test/EntityTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/test/EntityTest.java b/src/test/EntityTest.java
+--- a/src/test/EntityTest.java
++++ b/src/test/EntityTest.java	(date 1767023756384)
+@@ -3,6 +3,7 @@
+ import entities.InventoryProvider;
+ import enums.Item;
+ import enums.Location;
++import enums.Skills;
+ import enums.Stat;
+ 
+ import org.junit.jupiter.api.BeforeEach;
+@@ -14,13 +15,13 @@
+     private Location startLoc;
+ 
+     private static class TestEntity extends Entity {
+-         public TestEntity(String name, Location loc) { super(name, loc); }
++         public TestEntity(String name, Location loc, Skills skill) { super(name, loc,skill); }
+          @Override public void performRole() {}
+      }
+ 
+     @BeforeEach
+     void setUp() {
+-        testEntity = new TestEntity("Персонаж", Location.STUMP);
++        testEntity = new TestEntity("Персонаж", Location.STUMP,Skills.STAY);
+     }
+ 
+     @Test
+Index: src/entities/people/Human.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/entities/people/Human.java b/src/entities/people/Human.java
+--- a/src/entities/people/Human.java
++++ b/src/entities/people/Human.java	(date 1766872926464)
+@@ -10,6 +10,6 @@
+     }
+     @Override
+     public void performRole(){
+-        System.out.println(" ");
++        System.out.println(" ");//!!!!!!!
+     }
+ }
+Index: src/entities/creatures/Grasshopper.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/entities/creatures/Grasshopper.java b/src/entities/creatures/Grasshopper.java
+--- a/src/entities/creatures/Grasshopper.java
++++ b/src/entities/creatures/Grasshopper.java	(date 1766872926462)
+@@ -3,8 +3,8 @@
+ import enums.*;
+ 
+ public class Grasshopper extends Entity {
+-    public Grasshopper(String name, Location loc) {
+-        super(name, loc);
++    public Grasshopper(String name, Location loc,Skills skill) {
++        super(name, loc,skill);
+     }
+ 
+     @Override
+Index: src/Story.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/Story.java b/src/Story.java
+--- a/src/Story.java
++++ b/src/Story.java	(date 1766872926458)
+@@ -9,7 +9,7 @@
+         java.util.Random rnd = new java.util.Random();
+ 
+         SevenAndHalf sah = new SevenAndHalf("Семь с половиной", Location.FIELD,Skills.STAY);
+-        Grasshopper hopper = new Grasshopper("Кузнечик", Location.FIELD);
++        Grasshopper hopper = new Grasshopper("Кузнечик", Location.FIELD,Skills.STAY);
+         WeatherCondition weather = new WeatherCondition("Утренняя роса", rnd.nextBoolean());
+ 
+         System.out.println("Два спутника вышли на " + Location.FIELD.getTitle());
